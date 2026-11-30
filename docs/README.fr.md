@@ -9,12 +9,17 @@ Le **i-Companion Touch / Touch Pro** (`APPLIANCE_1091`) a été testé pour
 l’authentification, la connexion au cloud et la réception d’un état de maintien
 au chaud. Les autres modes restent à valider sur un cycle réel.
 
-La version **0.2.0** ajoute une carte de suivi, des événements pour les
+L’intégration propose une carte de suivi, des événements pour les
 automatisations, une fin de phase estimée et un blueprint de notification. Ces
 améliorations s’inspirent des intégrations
 [Thermomix](https://github.com/surfingbytes/thermomix-ha) et
 [Cookeo](https://github.com/piitaya/ha-cookeo). Voir les
 [références et choix de conception](inspirations.md).
+
+La version **0.2.1** ajoute le logo et l’icône Moulinex dans Home Assistant,
+avec les variantes haute résolution et un logo pour le thème sombre.
+Après la mise à jour, redémarrer Home Assistant et actualiser la page si
+l’ancienne icône reste en cache. [Source des visuels](branding.md).
 
 ## Installation
 
@@ -25,7 +30,7 @@ le catalogue par défaut. La carte et le blueprint sont à installer séparémen
 le Marketplace ne copie que `custom_components/moulinex`.
 
 La carte et le blueprint peuvent être téléchargés depuis la
-[release v0.2.0](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.0).
+[release v0.2.1](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
 Le projet cible Home Assistant 2026.11.3 ; les versions antérieures et HACS
 ne sont pas validés.
 
@@ -37,8 +42,8 @@ Version cible et testée : **Home Assistant 2026.11.3**, Python 3.14.
 
 1. Copier le dossier `custom_components/moulinex` dans le dossier de configuration
    de Home Assistant, pour obtenir `/config/custom_components/moulinex/manifest.json`.
-   Télécharger `moulinex-0.2.0.zip` dans les
-   [releases GitHub](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.0).
+   Télécharger `moulinex-0.2.1.zip` dans les
+   [releases GitHub](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
    L’archive contient cette arborescence : l’extraire dans
    le dossier de configuration de Home Assistant.
 2. Redémarrer Home Assistant.
@@ -109,7 +114,7 @@ dans `/config` la place à `/config/www/moulinex-companion-card.js`.
 
 1. Activer le **mode avancé** dans votre profil Home Assistant si nécessaire.
 2. Dans **Paramètres → Tableaux de bord → menu ⋮ → Ressources**, ajouter :
-   URL `/local/moulinex-companion-card.js?v=0.2.0`, type **Module JavaScript**.
+   URL `/local/moulinex-companion-card.js?v=0.2.1`, type **Module JavaScript**.
    Avec un tableau de bord entièrement en YAML, déclarer plutôt cette URL dans
    `lovelace.resources` avec `type: module`.
 3. Rafraîchir le navigateur, modifier votre tableau de bord, ajouter une carte et

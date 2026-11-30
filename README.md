@@ -1,5 +1,10 @@
 # Moulinex for Home Assistant
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/moulinex/brand/dark_logo.png">
+  <img alt="Moulinex" src="custom_components/moulinex/brand/logo.png" width="240">
+</picture>
+
 [![Tests](https://github.com/pierrec18/ha-moulinex/actions/workflows/tests.yml/badge.svg)](https://github.com/pierrec18/ha-moulinex/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -58,8 +63,8 @@ below must be installed separately, or use the manual bundle for all files.
 
 ### Manual bundle
 
-1. Download `moulinex-0.2.0.zip` from the
-   [v0.2.0 release](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.0).
+1. Download `moulinex-0.2.1.zip` from the
+   [v0.2.1 release](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
 2. Extract into your Home Assistant **configuration directory**. On HA OS it is
    usually `/config`; on Container use the host directory mounted there. Merge
    folders and keep unrelated files. The backend must end up at
@@ -114,7 +119,7 @@ Download `moulinex-companion-card.js` from the release, or use the copy under `w
 in the bundle. Place it at `/config/www/moulinex-companion-card.js`.
 
 1. In **Settings → Dashboards → Resources**, add
-   `/local/moulinex-companion-card.js?v=0.2.0` as a **JavaScript module**. Enable
+   `/local/moulinex-companion-card.js?v=0.2.1` as a **JavaScript module**. Enable
    Advanced mode in your profile if the Resources menu is hidden.
 2. Refresh the browser, edit your dashboard and add **Moulinex Companion**.
 3. Choose the appliance and optional card title in its visual editor, or use:
@@ -217,3 +222,4 @@ Feature design was informed by [ha-cookeo](https://github.com/piitaya/ha-cookeo)
 [thermomix-ha](https://github.com/surfingbytes/thermomix-ha); this repository has its
 own implementation. See [design notes](docs/inspirations.md),
 [release notes](CHANGELOG.md) and the [MIT license](LICENSE).
+The bundled wordmark is a Moulinex trademark; see [artwork attribution](docs/branding.md).

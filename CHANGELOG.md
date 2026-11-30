@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Bundle local Moulinex brand artwork: square icon, landscape logo, high-resolution
+  variants and a white logo for dark themes.
+- Include brand PNGs in the manual-install archive as well as Marketplace installs.
+- Document artwork provenance and trademark attribution.
+
 ## 0.2.0 — initial public release
 
 - Read-only cloud monitoring through `aiomoulinex==0.1.4`.

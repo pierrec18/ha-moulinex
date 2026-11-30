@@ -18,7 +18,7 @@ def main():
         for name in ("README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md")
     ]
     for folder, extensions in {
-        "custom_components/moulinex": {".py", ".json"},
+        "custom_components/moulinex": {".py", ".json", ".png"},
         "www": {".js"},
         "blueprints": {".yaml"},
         "examples": {".yaml", ".html"},

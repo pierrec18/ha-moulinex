@@ -15,7 +15,7 @@ d’abord inspecter ceux qui lui sont réellement exposés.
 ```text
 Installe et configure l’intégration publique Moulinex pour mon i-Companion Touch Pro :
 https://github.com/pierrec18/ha-moulinex
-Version à installer : v0.2.0.
+Version à installer : v0.2.1.
 Documentation : README.md et docs/README.fr.md dans ce dépôt.
 
 Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
@@ -29,10 +29,10 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
    le permettent.
 
 2. Sur HA 2026.11+, utilise le Marketplace : ajoute le dépôt comme dépôt
-   personnalisé de type Intégration, puis installe Moulinex v0.2.0. Ne cherche pas
+   personnalisé de type Intégration, puis installe Moulinex v0.2.1. Ne cherche pas
    à installer l’ancienne intégration HACS sur ces versions. Si le Marketplace
    n’est pas accessible à tes outils mais que tu as un accès autorisé aux fichiers,
-   télécharge le bundle de la release v0.2.0 et copie uniquement son dossier
+   télécharge le bundle de la release v0.2.1 et copie uniquement son dossier
    custom_components/moulinex dans le dossier custom_components de HA.
    Le résultat doit inclure /config/custom_components/moulinex/manifest.json
    (adapte /config au vrai dossier de configuration). Ne copie aucun .env.
@@ -54,7 +54,7 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
    dans un fichier. Si le compte est déjà configuré, utilise l’entrée existante.
 
 6. Ajoute la ressource de tableau de bord
-   /local/moulinex-companion-card.js?v=0.2.0, type module JavaScript, sans doublon.
+   /local/moulinex-companion-card.js?v=0.2.1, type module JavaScript, sans doublon.
    Respecte le mode de gestion de mes ressources (stockage ou YAML).
    Crée un tableau de bord « Companion » et une carte :
      type: custom:moulinex-companion-card
