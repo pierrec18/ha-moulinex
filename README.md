@@ -113,7 +113,19 @@ added when the library discovers them. Unlinked devices remain unavailable and
 can be removed manually. Downloadable diagnostics include only connection, model,
 firmware and normalized-state information, excluding identifiers and credentials.
 
-## Optional Companion card
+## Standard Home Assistant card
+
+For a standard HA display, use the built-in **Entities** card. Add it to the
+**Kitchen** section/view of your existing dashboard, with the appliance's real
+entity IDs for connectivity, cooking state, program, remaining time, target
+temperature, recipe, step and estimated phase end. See
+[examples/native-card.yaml](examples/native-card.yaml); replace its example IDs
+with the actual IDs from your entity registry. No custom card or JavaScript
+resource is required. The OpenClaw guide follows this approach and does not create
+a separate dashboard. If a Companion card already exists there, update it instead
+of adding a duplicate.
+
+## Optional custom Companion card
 
 Download `moulinex-companion-card.js` from the release, or use the copy under `www/`
 in the bundle. Place it at `/config/www/moulinex-companion-card.js`.

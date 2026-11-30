@@ -38,12 +38,13 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
    (adapte /config au vrai dossier de configuration). Ne copie aucun .env.
 
 3. Le Marketplace ne copie que l’intégration. Installe aussi, depuis cette release :
-   - moulinex-companion-card.js vers /config/www/moulinex-companion-card.js ;
    - phase_finished.yaml vers
      /config/blueprints/automation/moulinex/phase_finished.yaml.
    Vérifie les fichiers téléchargés avec SHA256SUMS. Ne remplace aucun autre fichier.
    Si tes outils ne permettent pas de télécharger/écrire ces fichiers, indique
    précisément l’étape manuelle nécessaire et attends sa réalisation pour la suite.
+   Pour le tableau de bord, utilise une carte native HA : aucun fichier JavaScript
+   ni ressource de carte personnalisée n’est nécessaire.
 
 4. Tu peux redémarrer Home Assistant une fois les fichiers installés. Attends que
    le MCP se reconnecte, puis vérifie l’absence d’erreur de chargement Moulinex.
@@ -53,14 +54,22 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
    Ne me demande pas de coller mon mot de passe dans le chat et ne le stocke pas
    dans un fichier. Si le compte est déjà configuré, utilise l’entrée existante.
 
-6. Ajoute la ressource de tableau de bord
-   /local/moulinex-companion-card.js?v=0.2.1, type module JavaScript, sans doublon.
-   Respecte le mode de gestion de mes ressources (stockage ou YAML).
-   Crée un tableau de bord « Companion » et une carte :
-     type: custom:moulinex-companion-card
-     name: Mon Companion
-   Sélectionne le vrai device_id du robot s’il y a plusieurs appareils Moulinex.
-   Ne remplace pas mes tableaux de bord existants.
+6. Inspecte mes tableaux de bord et trouve la partie « Cuisine » dans mon
+   tableau de bord existant (vue ou section selon son organisation).
+   Ajoute à cet emplacement une carte native Home Assistant de type « entities »,
+   titre « i-Companion », show_header_toggle: false.
+   Retrouve les vrais entity_id du robot dans le registre : connexion, état de
+   cuisson, programme, temps restant, température de consigne, recette, étape,
+   et fin de phase estimée si disponible. Ajoute ces entités avec des libellés
+   français. L’exemple examples/native-card.yaml indique la structure ; ses
+   identifiants sont des exemples à remplacer par les valeurs du registre.
+   Si une carte i-Companion existe déjà dans Cuisine, mets-la à jour sans doublon.
+   Préserve toutes les autres cartes et l’organisation actuelle. Respecte le
+   mode de gestion du tableau de bord (stockage ou YAML) ; ne réécris pas
+   directement les fichiers .storage. S’il y a plusieurs emplacements Cuisine
+   et aucun choix évident, demande lequel modifier avant d’écrire.
+   Ne crée ni tableau de bord séparé « Companion », ni nouvelle vue dédiée.
+   N’installe pas la carte custom:moulinex-companion-card pour cette demande.
 
 7. Depuis le blueprint « Moulinex — phase de cuisson terminée », crée une
    automatisation associée à la véritable entité événement du robot. Garde

@@ -104,7 +104,18 @@ utilise l’API non officielle du cloud Groupe SEB. Le test réel confirme les c
 observés sur le Touch Pro ; les autres modes de cuisson et champs optionnels
 restent à vérifier pendant leur utilisation sur ce modèle.
 
-## Carte Companion
+## Carte standard Home Assistant dans Cuisine
+
+Utiliser la carte native **Entités**, dans la partie **Cuisine du tableau de bord
+existant**. Elle affiche la connexion, l’état, le programme, le temps restant, la
+température de consigne, la recette, l’étape et la fin de phase estimée du robot.
+L’exemple [native-card.yaml](../examples/native-card.yaml) contient la structure :
+remplacer ses identifiants d’exemple par les vrais identifiants des entités HA.
+Aucun JavaScript n’est nécessaire. Le [guide OpenClaw](openclaw-install.fr.md)
+utilise cette méthode, sans créer de tableau de bord ni de vue séparés. Si une
+carte Companion existe déjà dans Cuisine, la mettre à jour sans créer de doublon.
+
+## Carte Companion personnalisée (optionnelle)
 
 Le Marketplace n’installe pas ce fichier automatiquement. Télécharger
 `moulinex-companion-card.js` depuis la release et le copier dans `/config/www`.

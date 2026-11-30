@@ -1,0 +1,25 @@
+# Carte native à placer dans la vue/section Cuisine du tableau de bord existant.
+# Les identifiants ci-dessous sont des EXEMPLES : les remplacer par les vrais
+# entity_id du robot depuis le registre Home Assistant.
+# Aucune ressource JavaScript ni intégration de carte supplémentaire nécessaire.
+type: entities
+title: i-Companion
+icon: mdi:chef-hat
+show_header_toggle: false
+entities:
+  - entity: binary_sensor.mon_companion_connexion
+    name: Connexion
+  - entity: sensor.mon_companion_etat_de_cuisson
+    name: État
+  - entity: sensor.mon_companion_programme
+    name: Programme
+  - entity: sensor.mon_companion_temps_restant
+    name: Temps restant
+  - entity: sensor.mon_companion_temperature_de_consigne
+    name: Température de consigne
+  - entity: sensor.mon_companion_recette
+    name: Recette
+  - entity: sensor.mon_companion_etape_de_recette
+    name: Étape
+  - entity: sensor.mon_companion_fin_estimee_de_la_phase
+    name: Fin de phase estimée
