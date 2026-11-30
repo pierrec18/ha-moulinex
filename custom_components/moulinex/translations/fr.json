@@ -1,0 +1,174 @@
+{
+  "title": "Moulinex",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Moulinex",
+        "description": "Connectez-vous avec votre compte Moulinex. Le robot doit être associé à ce compte dans l’application Moulinex.",
+        "data": {
+          "username": "Adresse e-mail",
+          "password": "Mot de passe",
+          "region": "Marque et pays"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnecter Moulinex",
+        "description": "Reconnectez le même compte pour renouveler les autorisations.",
+        "data": {
+          "username": "Adresse e-mail",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Authentification refusée. Vérifiez vos identifiants et votre compte.",
+      "cannot_connect": "Connexion au cloud Moulinex impossible."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré.",
+      "wrong_account": "Reconnectez le compte initial."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "État de cuisson",
+        "state": {
+          "idle": "Au repos",
+          "stopped": "Arrêté",
+          "ready": "Prêt",
+          "paused": "En pause",
+          "warming": "Préchauffage",
+          "cooking": "Cuisson",
+          "depressurization": "Dépressurisation",
+          "keep_warm": "Maintien au chaud",
+          "done": "Terminé",
+          "delayed": "Départ différé",
+          "alert": "Alerte"
+        }
+      },
+      "mode": {
+        "name": "Mode de cuisson",
+        "state": {
+          "manual": "Manuel",
+          "program": "Programme",
+          "recipe": "Recette",
+          "ingredient_cooking": "Cuisson par ingrédient"
+        }
+      },
+      "program": {
+        "name": "Programme",
+        "state": {
+          "actifry": "Actifry",
+          "air_fryer": "Friteuse à air",
+          "auto_clean": "Nettoyage automatique",
+          "braised_vegetables": "Légumes braisés",
+          "bread": "Pain",
+          "bread_cooking": "Cuisson du pain",
+          "brioche": "Brioche",
+          "browned_dish": "Rissolé",
+          "browning": "Rissolage",
+          "browning_high": "Rissolage fort",
+          "browning_low": "Rissolage doux",
+          "browning_medium": "Rissolage moyen",
+          "cake": "Gâteau",
+          "cooking_high_pressure": "Haute pression",
+          "cooking_low_pressure": "Basse pression",
+          "cooking_ultra_high_pressure": "Très haute pression",
+          "dehydration": "Déshydratation",
+          "dessert": "Dessert",
+          "dough_rising": "Levée de pâte",
+          "fry": "Friture",
+          "grill": "Gril",
+          "jam": "Confiture",
+          "keep_warm": "Maintien au chaud",
+          "manual": "Manuel",
+          "manual_oven": "Four manuel",
+          "reheat": "Réchauffage",
+          "risotto": "Risotto",
+          "roast": "Rôti",
+          "sauce": "Sauce",
+          "simmering": "Mijotage",
+          "simmering_high": "Mijotage fort",
+          "simmering_low": "Mijotage doux",
+          "simmering_medium": "Mijotage moyen",
+          "slow_cooking": "Cuisson lente",
+          "slow_cooking_high": "Cuisson lente forte",
+          "slow_cooking_low": "Cuisson lente douce",
+          "slow_cooking_medium": "Cuisson lente moyenne",
+          "soup_chunky": "Soupe moulinée",
+          "soup_smooth": "Velouté",
+          "sous_vide_eco": "Sous-vide éco",
+          "sous_vide_immersed": "Sous-vide immergé",
+          "steam_crisp": "Vapeur croustillante",
+          "steam_gentle": "Vapeur douce",
+          "steam_high": "Vapeur forte",
+          "steam_intense": "Vapeur intense",
+          "steam_low": "Vapeur douce",
+          "steam_oven": "Four vapeur",
+          "steam_p3": "Vapeur P3",
+          "steam_p4": "Vapeur P4",
+          "steam_p5": "Vapeur P5",
+          "stew": "Mijoté",
+          "timer": "Minuteur",
+          "yogurt": "Yaourt"
+        }
+      },
+      "remaining_time": {
+        "name": "Temps restant"
+      },
+      "elapsed_time": {
+        "name": "Temps écoulé"
+      },
+      "duration": {
+        "name": "Durée programmée"
+      },
+      "temperature": {
+        "name": "Température de consigne"
+      },
+      "phase_progress": {
+        "name": "Progression de la phase"
+      },
+      "recipe": {
+        "name": "Recette"
+      },
+      "step": {
+        "name": "Étape de recette"
+      },
+      "error": {
+        "name": "Erreur"
+      },
+      "operation_start": {
+        "name": "Début du programme"
+      },
+      "estimated_end": {
+        "name": "Fin estimée de la phase"
+      },
+      "notification": {
+        "name": "Message du robot"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connexion"
+      },
+      "cooking": {
+        "name": "Cuisson en cours"
+      }
+    },
+    "event": {
+      "cooking_event": {
+        "name": "Événement de cuisson",
+        "state": {
+          "started": "Cuisson démarrée",
+          "paused": "Cuisson en pause",
+          "resumed": "Cuisson reprise",
+          "finished": "Phase de cuisson terminée",
+          "step_changed": "Étape modifiée",
+          "notification": "Message du robot",
+          "error": "Erreur"
+        }
+      }
+    }
+  }
+}

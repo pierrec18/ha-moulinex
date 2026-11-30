@@ -1,0 +1,5 @@
+# Ajouter d’abord la ressource /local/moulinex-companion-card.js?v=0.2.0 (module JS).
+# Le premier robot Moulinex est sélectionné automatiquement.
+type: custom:moulinex-companion-card
+name: Mon Companion
+# Avec plusieurs robots, choisir l’appareil dans l’éditeur visuel de la carte.

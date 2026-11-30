@@ -1,0 +1,174 @@
+{
+  "title": "Moulinex",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Moulinex",
+        "description": "Sign in with the Moulinex account your appliance is linked to.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "region": "Brand and country"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Moulinex",
+        "description": "Sign in to the same account to renew access.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Authentication failed. Check your credentials and account.",
+      "cannot_connect": "Unable to connect to the Moulinex cloud."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "wrong_account": "Sign in to the original account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Cooking state",
+        "state": {
+          "idle": "Idle",
+          "stopped": "Stopped",
+          "ready": "Ready",
+          "paused": "Paused",
+          "warming": "Warming",
+          "cooking": "Cooking",
+          "depressurization": "Depressurizing",
+          "keep_warm": "Keeping warm",
+          "done": "Done",
+          "delayed": "Delayed",
+          "alert": "Alert"
+        }
+      },
+      "mode": {
+        "name": "Cooking mode",
+        "state": {
+          "manual": "Manual",
+          "program": "Program",
+          "recipe": "Recipe",
+          "ingredient_cooking": "Ingredient cooking"
+        }
+      },
+      "program": {
+        "name": "Program",
+        "state": {
+          "actifry": "Actifry",
+          "air_fryer": "Air fryer",
+          "auto_clean": "Auto clean",
+          "braised_vegetables": "Braised vegetables",
+          "bread": "Bread",
+          "bread_cooking": "Bread cooking",
+          "brioche": "Brioche",
+          "browned_dish": "Browned dish",
+          "browning": "Browning",
+          "browning_high": "Browning high",
+          "browning_low": "Browning low",
+          "browning_medium": "Browning medium",
+          "cake": "Cake",
+          "cooking_high_pressure": "Cooking high pressure",
+          "cooking_low_pressure": "Cooking low pressure",
+          "cooking_ultra_high_pressure": "Cooking ultra high pressure",
+          "dehydration": "Dehydration",
+          "dessert": "Dessert",
+          "dough_rising": "Dough rising",
+          "fry": "Fry",
+          "grill": "Grill",
+          "jam": "Jam",
+          "keep_warm": "Keep warm",
+          "manual": "Manual",
+          "manual_oven": "Manual oven",
+          "reheat": "Reheat",
+          "risotto": "Risotto",
+          "roast": "Roast",
+          "sauce": "Sauce",
+          "simmering": "Simmering",
+          "simmering_high": "Simmering high",
+          "simmering_low": "Simmering low",
+          "simmering_medium": "Simmering medium",
+          "slow_cooking": "Slow cooking",
+          "slow_cooking_high": "Slow cooking high",
+          "slow_cooking_low": "Slow cooking low",
+          "slow_cooking_medium": "Slow cooking medium",
+          "soup_chunky": "Soup chunky",
+          "soup_smooth": "Soup smooth",
+          "sous_vide_eco": "Sous vide eco",
+          "sous_vide_immersed": "Sous vide immersed",
+          "steam_crisp": "Steam crisp",
+          "steam_gentle": "Steam gentle",
+          "steam_high": "Steam high",
+          "steam_intense": "Steam intense",
+          "steam_low": "Steam low",
+          "steam_oven": "Steam oven",
+          "steam_p3": "Steam p3",
+          "steam_p4": "Steam p4",
+          "steam_p5": "Steam p5",
+          "stew": "Stew",
+          "timer": "Timer",
+          "yogurt": "Yogurt"
+        }
+      },
+      "remaining_time": {
+        "name": "Remaining time"
+      },
+      "elapsed_time": {
+        "name": "Elapsed time"
+      },
+      "duration": {
+        "name": "Program duration"
+      },
+      "temperature": {
+        "name": "Target temperature"
+      },
+      "phase_progress": {
+        "name": "Phase progress"
+      },
+      "recipe": {
+        "name": "Recipe"
+      },
+      "step": {
+        "name": "Recipe step"
+      },
+      "error": {
+        "name": "Error"
+      },
+      "operation_start": {
+        "name": "Program started"
+      },
+      "estimated_end": {
+        "name": "Estimated phase end"
+      },
+      "notification": {
+        "name": "Appliance message"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connectivity"
+      },
+      "cooking": {
+        "name": "Cooking"
+      }
+    },
+    "event": {
+      "cooking_event": {
+        "name": "Cooking event",
+        "state": {
+          "started": "Cooking started",
+          "paused": "Cooking paused",
+          "resumed": "Cooking resumed",
+          "finished": "Cooking phase finished",
+          "step_changed": "Step changed",
+          "notification": "Appliance message",
+          "error": "Error"
+        }
+      }
+    }
+  }
+}

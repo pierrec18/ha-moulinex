@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moulinex Companion — aperçu</title>
+<style>
+  body{margin:0;background:#f1f0eb;color:#26322c;font-family:system-ui; padding:48px 24px}
+  main{max-width:1040px;margin:auto}h1{font-size:36px;font-weight:550;letter-spacing:-1.6px;margin:12px 0}
+  .intro{color:#69736c;font-size:14px;line-height:1.6;margin:0 0 30px}.eyebrow{font-size:10px;letter-spacing:2px;color:#667267;font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .caption{font-size:11px;color:#69736c;margin:12px 4px 24px}.dark{--ha-card-background:#202923;--primary-text-color:#f0f3ec;--secondary-text-color:#aab8ad;--divider-color:#3a473e}
+  @media(max-width:700px){body{padding:24px 12px}.cards{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+<main><div class="eyebrow">MOULINEX · HOME ASSISTANT</div><h1>Un œil sur ce qui mijote.</h1>
+<p class="intro">Aperçu de démonstration · données simulées. La carte fonctionne en français et en anglais, avec les thèmes clair et sombre.</p>
+<div class="cards"><section><moulinex-companion-card id="cooking"></moulinex-companion-card><p class="caption">Cuisson · décompte et fin de phase estimés</p></section>
+<section><moulinex-companion-card id="paused"></moulinex-companion-card><p class="caption">Pause · décompte figé</p></section>
+<section class="dark"><moulinex-companion-card id="warm"></moulinex-companion-card><p class="caption">Maintien au chaud · thème sombre</p></section>
+<section><moulinex-companion-card id="offline"></moulinex-companion-card><p class="caption">Robot déconnecté · valeurs de cuisson masquées</p></section></div></main>
+<script>
+// Simple icon stand-in for this standalone demo; HA supplies its real ha-icon.
+customElements.define('ha-icon',class extends HTMLElement{connectedCallback(){
+  const icons={'mdi:chef-hat':'♧','mdi:thermometer':'♨','mdi:clock-end':'◷'};
+  this.textContent=icons[this.getAttribute('icon')]||'◌';this.style.fontSize='24px';
+}});
+</script>
+<script src="../www/moulinex-companion-card.js"></script>
+<script>
+const keys=['state','remaining_time','elapsed_time','estimated_end','temperature','recipe','program','step','connectivity'];
+for(const [id,status] of [['cooking','cooking'],['paused','paused'],['warm','keep_warm'],['offline','unavailable']]){
+ const values=[status,'1235','565',new Date(Date.now()+1235000).toISOString(),'95','Risotto aux champignons','Risotto','3',id==='offline'?'off':'on'];
+ const states=Object.fromEntries(keys.map((key,i)=>['sensor.demo_'+key,{state:values[i],attributes:{}}]));
+ const card=document.getElementById(id);card.setConfig({type:'custom:moulinex-companion-card',name:'Mon Companion'});
+ card.hass={language:'fr',locale:{language:'fr-FR'},config:{time_zone:'Europe/Paris'},themes:{darkMode:id==='warm'},states,
+   formatEntityState:entity=>entity.state+(entity===states['sensor.demo_temperature']?' °C':''),
+   callWS:async message=>message.type.includes('entity_registry')?keys.map(key=>({platform:'moulinex',device_id:'demo',translation_key:key,entity_id:'sensor.demo_'+key})):[{id:'demo',name:'Mon Companion'}]};
+}
+</script></html>

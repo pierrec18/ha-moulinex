@@ -1,0 +1,36 @@
+blueprint:
+  name: Moulinex — phase de cuisson terminée
+  description: >-
+    Réagit à une fin de cuisson observée en direct (passage à terminé ou au
+    maintien au chaud). Il peut s’agir d’une étape de recette, pas de la recette
+    entière. Choisissez vos actions, par exemple une notification sur le téléphone.
+    Aucun événement ancien n’est rejoué après un redémarrage ou une reconnexion.
+  domain: automation
+  input:
+    cooking_event:
+      name: Événement de cuisson du robot
+      selector:
+        entity:
+          filter:
+            - integration: moulinex
+              domain: event
+    finish_actions:
+      name: Actions à la fin de la phase
+      selector:
+        action: {}
+      default:
+        - action: persistent_notification.create
+          data:
+            title: À table !
+            message: >-
+              {{ trigger.event.data.recipe or 'Votre programme' }} : la phase
+              de cuisson est terminée.
+triggers:
+  - trigger: event
+    event_type: moulinex_cooking_event
+    event_data:
+      entity_id: !input cooking_event
+      type: finished
+actions: !input finish_actions
+mode: queued
+max: 5

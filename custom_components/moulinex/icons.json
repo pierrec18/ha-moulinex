@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "state": {"default": "mdi:chef-hat"},
+      "mode": {"default": "mdi:tune-variant"},
+      "program": {"default": "mdi:pot-steam"},
+      "remaining_time": {"default": "mdi:timer-sand"},
+      "elapsed_time": {"default": "mdi:timer-outline"},
+      "duration": {"default": "mdi:timer-cog-outline"},
+      "phase_progress": {"default": "mdi:progress-clock"},
+      "recipe": {"default": "mdi:book-open-page-variant"},
+      "step": {"default": "mdi:format-list-numbered"},
+      "error": {"default": "mdi:alert-circle-outline"},
+      "operation_start": {"default": "mdi:clock-start"},
+      "estimated_end": {"default": "mdi:clock-end"},
+      "notification": {"default": "mdi:message-alert-outline"}
+    },
+    "event": {"cooking_event": {"default": "mdi:bell-ring-outline"}}
+  }
+}

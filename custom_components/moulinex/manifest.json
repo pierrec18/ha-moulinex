@@ -1,0 +1,12 @@
+{
+  "domain": "moulinex",
+  "name": "Moulinex",
+  "version": "0.2.0",
+  "config_flow": true,
+  "documentation": "https://github.com/pierrec18/ha-moulinex",
+  "issue_tracker": "https://github.com/pierrec18/ha-moulinex/issues",
+  "requirements": ["aiomoulinex==0.1.4"],
+  "iot_class": "cloud_push",
+  "integration_type": "hub",
+  "codeowners": ["@pierrec18"]
+}
