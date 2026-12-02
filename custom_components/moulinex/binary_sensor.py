@@ -43,14 +43,14 @@ class MoulinexCooking(MoulinexEntity, BinarySensorEntity):
         super().__init__(coordinator, appliance, "cooking")
 
     @property
-    def available(self) -> bool:
-        state = self.appliance_state
-        return super().available and bool(state and state.shadow.connected)
-
-    @property
     def is_on(self) -> bool | None:
         state = self.appliance_state
-        if not state or not state.status or state.status.state is None:
+        if (
+            not state
+            or state.shadow.connected is not True
+            or not state.status
+            or state.status.state is None
+        ):
             return None
         return state.status.state in {
             CookingState.WARMING,

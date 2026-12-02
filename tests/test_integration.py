@@ -113,10 +113,12 @@ async def test_live_values_and_no_stale_state(coordinator, client):
         shadow=ApplianceShadow(connected=False)
     )
     assert connectivity.available and connectivity.is_on is False
-    assert not sensors["state"].available
+    assert sensors["state"].available
+    assert sensors["state"].native_value == "offline"
     assert sensors["remaining_time"].native_value is None
     client.connected = False
     assert not connectivity.available
+    assert all(not sensor.available for sensor in sensors.values())
     client.connected = True
     client.appliances.clear()
     assert not connectivity.available
@@ -289,8 +291,29 @@ async def test_real_ha_platforms(hass, entry, client):
             ApplianceUpdated(APPLIANCE, client.states[APPLIANCE.thing_uuid])
         )
         await hass.async_block_till_done()
-        assert all(s.state == "unavailable" for s in hass.states.async_all("sensor"))
-        assert hass.states.async_all("binary_sensor")[0].state == "off"
+        entity_ids = {e.translation_key: e.entity_id for e in registered}
+        assert hass.states.get(entity_ids["state"]).state == "offline"
+        assert all(
+            hass.states.get(entity_ids[d.key]).state == "unknown"
+            for d in SENSORS
+            if d.key != "state"
+        )
+        assert hass.states.get(entity_ids["connectivity"]).state == "off"
+        assert hass.states.get(entity_ids["cooking"]).state == "unknown"
+        # A cloud outage remains distinct from an appliance being offline.
+        client.connected = False
+        entry.runtime_data.async_set_updated_data(None)
+        await hass.async_block_till_done()
+        assert all(s.state == "unavailable" for s in hass.states.async_all())
+        # Back online, wait for a fresh report rather than restoring old cooking.
+        client.connected = True
+        client.states[APPLIANCE.thing_uuid] = ApplianceState(
+            shadow=ApplianceShadow(connected=True)
+        )
+        entry.runtime_data.async_set_updated_data(None)
+        await hass.async_block_till_done()
+        assert hass.states.get(entity_ids["state"]).state == "unknown"
+        assert hass.states.get(entity_ids["remaining_time"]).state == "unknown"
         assert await hass.config_entries.async_unload(entry.entry_id)
         client.disconnect.assert_awaited_once()
 

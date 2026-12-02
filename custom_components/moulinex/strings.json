@@ -44,7 +44,8 @@
           "keep_warm": "Keeping warm",
           "done": "Done",
           "delayed": "Delayed",
-          "alert": "Alert"
+          "alert": "Alert",
+          "offline": "Off or disconnected"
         }
       },
       "mode": {

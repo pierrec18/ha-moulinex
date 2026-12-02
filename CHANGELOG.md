@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.2
+
+- Keep entities available while the cloud is connected and the appliance is
+  powered off or disconnected. Cooking state becomes `offline` ("Off or
+  disconnected" / "Éteint ou déconnecté") instead of `unavailable`.
+- Clear cooking values and attributes to unknown while the appliance is offline,
+  without keeping stale recipes, temperatures or timestamps or inventing zeroes.
+- Keep all entities unavailable during a cloud outage or after account unlinking.
+- Cooking activity remains unknown while disconnected: losing the appliance's
+  Wi-Fi connection does not prove that cooking has stopped.
+- Automations previously watching cooking-state `unavailable` for appliance
+  power-off should now watch `offline` or connectivity `off` instead. Neither
+  indicates whether the cause is power-off or a network disconnection.
+
 ## 0.2.1
 
 - Bundle local Moulinex brand artwork: square icon, landscape logo, high-resolution

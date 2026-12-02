@@ -22,6 +22,7 @@ from aiomoulinex import (
     Step,
 )
 
+from custom_components.moulinex.binary_sensor import MoulinexCooking
 from custom_components.moulinex.diagnostics import async_get_config_entry_diagnostics
 from custom_components.moulinex.event import MoulinexCookingEvent, cooking_events
 from custom_components.moulinex.sensor import SENSORS, MoulinexSensor
@@ -113,6 +114,50 @@ def test_program_translation_and_firmware():
     assert sensor.native_value == "manual"
     assert "manual" in sensor.entity_description.options
     assert sensor.device_info["sw_version"] == "1.2.3"
+
+
+@pytest.mark.parametrize("connected", [False, None])
+def test_missing_connection_never_exposes_cached_cooking(connected):
+    cached = status(
+        "cooking",
+        remaining_time=120,
+        temperature=95,
+        recipe=Recipe(title="Old recipe"),
+        program_key="PROGRAM_000013",
+    )
+    client = SimpleNamespace(
+        connected=True,
+        appliances={APPLIANCE.thing_uuid: APPLIANCE},
+        states={
+            APPLIANCE.thing_uuid: ApplianceState(
+                shadow=ApplianceShadow(connected=connected),
+                status=cached,
+            )
+        },
+    )
+    coordinator = SimpleNamespace(client=client)
+    for description in SENSORS:
+        sensor = MoulinexSensor(coordinator, APPLIANCE, description)
+        assert sensor.available
+        expected = (
+            "offline" if description.key == "state" and connected is False else None
+        )
+        assert sensor.native_value == expected
+        assert sensor.extra_state_attributes is None
+    cooking = MoulinexCooking(coordinator, APPLIANCE)
+    assert cooking.available
+    assert cooking.is_on is None  # Disconnected does not prove cooking has stopped.
+
+
+def test_no_report_is_unknown_not_offline():
+    client = SimpleNamespace(
+        connected=True,
+        appliances={APPLIANCE.thing_uuid: APPLIANCE},
+        states={},
+    )
+    sensor = MoulinexSensor(SimpleNamespace(client=client), APPLIANCE, SENSORS[0])
+    assert sensor.available
+    assert sensor.native_value is None
 
 
 def test_event_baseline_and_reconnections():

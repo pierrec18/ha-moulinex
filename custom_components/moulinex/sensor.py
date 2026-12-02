@@ -27,7 +27,7 @@ SENSORS = (
     MoulinexSensorDescription(
         key="state",
         device_class=SensorDeviceClass.ENUM,
-        options=[s.value for s in CookingState],
+        options=["offline", *[s.value for s in CookingState]],
         value_fn=lambda s: s.state,
     ),
     MoulinexSensorDescription(
@@ -128,14 +128,13 @@ class MoulinexSensor(MoulinexEntity, SensorEntity):
         self._attr_translation_key = description.key
 
     @property
-    def available(self) -> bool:
-        state = self.appliance_state
-        return super().available and bool(state and state.shadow.connected)
-
-    @property
     def native_value(self):
         state = self.appliance_state
-        if not state or not (status := state.status):
+        if not state:
+            return None
+        if state.shadow.connected is False and self.entity_description.key == "state":
+            return "offline"
+        if state.shadow.connected is not True or not (status := state.status):
             return None
         if self.entity_description.key == "program":
             return self.appliance.program(status)
@@ -146,6 +145,8 @@ class MoulinexSensor(MoulinexEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         state = self.appliance_state
+        if not state or state.shadow.connected is not True:
+            return None
         if self.entity_description.key == "state" and state and state.status:
             return {
                 "raw_state": state.status.raw_state,

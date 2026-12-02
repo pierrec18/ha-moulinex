@@ -16,7 +16,7 @@ améliorations s’inspirent des intégrations
 [Cookeo](https://github.com/piitaya/ha-cookeo). Voir les
 [références et choix de conception](inspirations.md).
 
-La version **0.2.1** ajoute le logo et l’icône Moulinex dans Home Assistant,
+L’intégration inclut le logo et l’icône Moulinex dans Home Assistant,
 avec les variantes haute résolution et un logo pour le thème sombre.
 Après la mise à jour, redémarrer Home Assistant et actualiser la page si
 l’ancienne icône reste en cache. [Source des visuels](branding.md).
@@ -30,7 +30,7 @@ le catalogue par défaut. La carte et le blueprint sont à installer séparémen
 le Marketplace ne copie que `custom_components/moulinex`.
 
 La carte et le blueprint peuvent être téléchargés depuis la
-[release v0.2.1](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
+[release v0.2.2](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.2).
 Le projet cible Home Assistant 2026.11.3 ; les versions antérieures et HACS
 ne sont pas validés.
 
@@ -42,8 +42,8 @@ Version cible et testée : **Home Assistant 2026.11.3**, Python 3.14.
 
 1. Copier le dossier `custom_components/moulinex` dans le dossier de configuration
    de Home Assistant, pour obtenir `/config/custom_components/moulinex/manifest.json`.
-   Télécharger `moulinex-0.2.1.zip` dans les
-   [releases GitHub](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
+   Télécharger `moulinex-0.2.2.zip` dans les
+   [releases GitHub](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.2).
    L’archive contient cette arborescence : l’extraire dans
    le dossier de configuration de Home Assistant.
 2. Redémarrer Home Assistant.
@@ -90,7 +90,13 @@ artificiel entre deux messages. Les champs non communiqués restent inconnus.
 La carte optionnelle, elle, affiche un décompte **estimé** à partir de la fin de
 phase calculée. Ce décompte s’arrête en pause. L’horaire de fin disparaît pendant
 le préchauffage, une pause ou lorsque la durée n’est pas connue.
-Quand le robot est déconnecté, les capteurs de cuisson deviennent indisponibles.
+Quand le robot est éteint ou déconnecté, les entités restent disponibles : l’état
+affiche **Éteint ou déconnecté** (`offline`), la connexion est désactivée, et les
+valeurs de cuisson sont effacées et deviennent inconnues. Aucun ancien programme,
+température ou horaire n’est conservé et aucune valeur n’est forcée à zéro.
+« Cuisson en cours » devient inconnu : une coupure Wi-Fi ne prouve pas l’arrêt
+de la cuisson. Avant le premier rapport, l’état reste inconnu. L’API ne permet pas
+de distinguer une extinction d’une coupure de connexion du robot.
 Quand le cloud est inaccessible, toutes les entités deviennent indisponibles et
 la bibliothèque tente de se reconnecter automatiquement.
 
@@ -125,7 +131,7 @@ dans `/config` la place à `/config/www/moulinex-companion-card.js`.
 
 1. Activer le **mode avancé** dans votre profil Home Assistant si nécessaire.
 2. Dans **Paramètres → Tableaux de bord → menu ⋮ → Ressources**, ajouter :
-   URL `/local/moulinex-companion-card.js?v=0.2.1`, type **Module JavaScript**.
+   URL `/local/moulinex-companion-card.js?v=0.2.2`, type **Module JavaScript**.
    Avec un tableau de bord entièrement en YAML, déclarer plutôt cette URL dans
    `lovelace.resources` avec `type: module`.
 3. Rafraîchir le navigateur, modifier votre tableau de bord, ajouter une carte et

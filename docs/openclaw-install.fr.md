@@ -15,7 +15,7 @@ d’abord inspecter ceux qui lui sont réellement exposés.
 ```text
 Installe et configure l’intégration publique Moulinex pour mon i-Companion Touch Pro :
 https://github.com/pierrec18/ha-moulinex
-Version à installer : v0.2.1.
+Version à installer : v0.2.2.
 Documentation : README.md et docs/README.fr.md dans ce dépôt.
 
 Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
@@ -29,10 +29,10 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
    le permettent.
 
 2. Sur HA 2026.11+, utilise le Marketplace : ajoute le dépôt comme dépôt
-   personnalisé de type Intégration, puis installe Moulinex v0.2.1. Ne cherche pas
+   personnalisé de type Intégration, puis installe Moulinex v0.2.2. Ne cherche pas
    à installer l’ancienne intégration HACS sur ces versions. Si le Marketplace
    n’est pas accessible à tes outils mais que tu as un accès autorisé aux fichiers,
-   télécharge le bundle de la release v0.2.1 et copie uniquement son dossier
+   télécharge le bundle de la release v0.2.2 et copie uniquement son dossier
    custom_components/moulinex dans le dossier custom_components de HA.
    Le résultat doit inclure /config/custom_components/moulinex/manifest.json
    (adapte /config au vrai dossier de configuration). Ne copie aucun .env.
@@ -80,7 +80,9 @@ Utilise ton MCP Home Assistant pour réaliser les manipulations disponibles.
 8. Vérifie les entités réellement créées (jusqu’à 17 par appareil dans cette
    version), leur disponibilité, la connexion du robot, les journaux et la carte
    si tes outils peuvent la rendre. Si le robot est éteint, signale que les
-   valeurs de cuisson sont indisponibles et invite-moi à l’allumer. N’invente
+   l’état est « Éteint ou déconnecté », les valeurs de cuisson sont inconnues,
+   et invite-moi à l’allumer. Réserve « indisponible » aux pertes d’accès au cloud
+   ou aux appareils retirés du compte. N’invente
    aucune température/recette, ne lance aucune cuisson et ne simule pas de
    changement d’état sur les vraies entités pour prétendre avoir testé le robot.
 

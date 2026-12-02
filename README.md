@@ -63,8 +63,8 @@ below must be installed separately, or use the manual bundle for all files.
 
 ### Manual bundle
 
-1. Download `moulinex-0.2.1.zip` from the
-   [v0.2.1 release](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.1).
+1. Download `moulinex-0.2.2.zip` from the
+   [v0.2.2 release](https://github.com/pierrec18/ha-moulinex/releases/tag/v0.2.2).
 2. Extract into your Home Assistant **configuration directory**. On HA OS it is
    usually `/config`; on Container use the host directory mounted there. Merge
    folders and keep unrelated files. The backend must end up at
@@ -88,8 +88,13 @@ Treat HA backups as sensitive because they may include these tokens.
 
 An appliance can be discovered while off. Turn it on and connect it to Wi-Fi to
 receive cooking values. Unknown optional fields are left unknown; cooking values
-become unavailable when the appliance is disconnected. All entities become
-unavailable when the cloud connection is lost; reconnection is automatic.
+remain available when the appliance is disconnected: cooking state becomes
+`offline` ("Off or disconnected"), connectivity is off, and cooking values are
+cleared to unknown rather than showing stale data or zeroes. Cooking activity
+also becomes unknown: Wi-Fi disconnection does not prove that cooking stopped.
+Before a first report, state remains unknown rather than guessing the robot is off.
+All entities become unavailable when the cloud connection is lost; reconnection
+is automatic. A power-off and a Wi-Fi outage cannot be distinguished by this API.
 
 ## Entities
 
@@ -131,7 +136,7 @@ Download `moulinex-companion-card.js` from the release, or use the copy under `w
 in the bundle. Place it at `/config/www/moulinex-companion-card.js`.
 
 1. In **Settings → Dashboards → Resources**, add
-   `/local/moulinex-companion-card.js?v=0.2.1` as a **JavaScript module**. Enable
+   `/local/moulinex-companion-card.js?v=0.2.2` as a **JavaScript module**. Enable
    Advanced mode in your profile if the Resources menu is hidden.
 2. Refresh the browser, edit your dashboard and add **Moulinex Companion**.
 3. Choose the appliance and optional card title in its visual editor, or use:
@@ -199,7 +204,8 @@ actions:
 | --- | --- |
 | Integration not found | Folder is exactly `custom_components/moulinex`; restart HA and inspect logs for dependency errors |
 | Login rejected | Same credentials and region as the appliance app; verified account; complete any account action in the app |
-| Robot found, cooking values unavailable | Robot is on, online and linked to this account; allow a few seconds for its first report |
+| State is "Off or disconnected", cooking values unknown | Robot is off or its Wi-Fi is disconnected; turn it on/connect it and wait for a fresh report |
+| All entities unavailable | Cloud connection/authentication is lost, or appliance is unlinked; check the integration and logs |
 | Some recipe or timing values unknown | Appliance has not reported that field in this phase; not every field exists in every mode |
 | Custom element not found | JS file and module resource URL are correct; refresh the browser/cache |
 | Card cannot find the robot | Backend is configured; chosen device is correct; refresh after registry changes |
